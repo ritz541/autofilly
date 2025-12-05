@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}API Tokens - Autofilly{% endblock %}
+
+{% block nav_items %}
+<li class="nav-item">
+    <a class="nav-link" href="/dashboard">Profile</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="/tokens">API Tokens</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="/auth/logout">Logout</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">API Tokens</h3>
+
+                    {% if new_token %}
+                    <div class="alert alert-success" role="alert">
+                        <h5 class="alert-heading">Token Created!</h5>
+                        <p>Your new API token has been generated. <strong>Copy it now</strong> - you won't be able to
+                            see it again!</p>
+                        <hr>
+                        <div class="input-group">
+                            <input type="text" class="form-control font-monospace" id="newTokenValue"
+                                value="{{ new_token }}" readonly>
+                            <button class="btn btn-outline-secondary" type="button" onclick="copyToken()">
+                                <i class="bi bi-clipboard"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="/tokens/create" class="mb-4">
+                        <div class="row g-2">
+                            <div class="col-md-8">
+                                <input type="text" class="form-control" name="description"
+                                    placeholder="Token description (optional)">
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Generate New Token
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <h5 class="mt-4 mb-3">Your Tokens</h5>
+
+                    {% if tokens %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Created</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for token in tokens %}
+                                <tr>
+                                    <td>{{ token.description }}</td>
+                                    <td>{{ token.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>
+                                        {% if token.is_active %}
+                                        <span class="badge bg-success">Active</span>
+                                        {% else %}
+                                        <span class="badge bg-secondary">Inactive</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if token.is_active %}
+                                        <form method="POST" action="/tokens/{{ token.id }}/deactivate"
+                                            style="display:inline;">
+                                            <button type="submit" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Are you sure you want to deactivate this token?')">
+                                                Deactivate
+                                            </button>
+                                        </form>
+                                        {% else %}
+                                        <span class="text-muted small">Deactivated</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info" role="alert">
+                        You don't have any API tokens yet. Generate one to use with the browser extension.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">How to Use</h5>
+                    <ol class="small">
+                        <li class="mb-2">Generate an API token by clicking the button above</li>
+                        <li class="mb-2">Copy the token and save it securely</li>
+                        <li class="mb-2">Install the Autofilly browser extension (coming soon)</li>
+                        <li class="mb-2">Enter your token in the extension settings</li>
+                        <li>The extension will automatically fill job forms with your profile data</li>
+                    </ol>
+
+                    <hr>
+
+                    <h6>API Endpoint</h6>
+                    <p class="small text-muted">
+                        Extension uses: <code class="small">GET /ext/profile?token=YOUR_TOKEN</code>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copyToken() {
+        const tokenInput = document.getElementById('newTokenValue');
+        tokenInput.select();
+        document.execCommand('copy');
+
+        const btn = event.target.closest('button');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✓ Copied!';
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+        }, 2000);
+    }
+</script>
+{% endblock %}

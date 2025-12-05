@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Autofilly Options</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #0d6efd;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="url"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0b5ed7;
+        }
+
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .status.success {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            display: block;
+        }
+
+        .status.error {
+            background-color: #f8d7da;
+            color: #842029;
+            display: block;
+        }
+
+        .info {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        code {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Autofilly Extension Settings</h1>
+
+    <form id="settingsForm">
+        <div class="form-group">
+            <label for="apiUrl">API URL:</label>
+            <input type="url" id="apiUrl" placeholder="http://localhost:8000" required>
+        </div>
+
+        <div class="form-group">
+            <label for="apiToken">API Token:</label>
+            <input type="text" id="apiToken" placeholder="Your API token from the dashboard" required>
+        </div>
+
+        <button type="submit">Save Settings</button>
+    </form>
+
+    <div id="status" class="status"></div>
+
+    <div class="info">
+        <h3>How to get your API token:</h3>
+        <ol>
+            <li>Go to <a href="http://localhost:8000" target="_blank">Autofilly Dashboard</a></li>
+            <li>Log in to your account</li>
+            <li>Navigate to the "API Tokens" page</li>
+            <li>Generate a new token</li>
+            <li>Copy the token and paste it above</li>
+        </ol>
+
+        <p><strong>Note:</strong> The API endpoint used is: <code>GET /ext/profile?token=YOUR_TOKEN</code></p>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

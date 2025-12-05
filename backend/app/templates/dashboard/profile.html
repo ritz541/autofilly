@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Autofilly{% endblock %}
+
+{% block nav_items %}
+<li class="nav-item">
+    <a class="nav-link active" href="/dashboard">Profile</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="/tokens">API Tokens</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="/auth/logout">Logout</a>
+</li>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Your Profile</h3>
+
+                    <form method="POST" action="/dashboard/profile">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="full_name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="full_name" name="full_name"
+                                    value="{{ profile.full_name if profile and profile.full_name else '' }}">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    value="{{ user.email }}" readonly disabled>
+                                <div class="form-text">Email cannot be changed</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone" name="phone"
+                                    value="{{ profile.phone if profile and profile.phone else '' }}">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="location" class="form-label">Location</label>
+                                <input type="text" class="form-control" id="location" name="location"
+                                    value="{{ profile.location if profile and profile.location else '' }}"
+                                    placeholder="City, State">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="headline" class="form-label">Professional Headline</label>
+                            <input type="text" class="form-control" id="headline" name="headline"
+                                value="{{ profile.headline if profile and profile.headline else '' }}"
+                                placeholder="e.g., Full Stack Developer">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="about" class="form-label">About / Summary</label>
+                            <textarea class="form-control" id="about" name="about" rows="4"
+                                placeholder="Tell employers about yourself...">{{ profile.about if profile and profile.about else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="skills" class="form-label">Skills</label>
+                            <input type="text" class="form-control" id="skills" name="skills" value="{{ skills_str }}"
+                                placeholder="JavaScript, Python, React, etc. (comma-separated)">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="github_url" class="form-label">GitHub URL</label>
+                            <input type="url" class="form-control" id="github_url" name="github_url"
+                                value="{{ profile.github_url if profile and profile.github_url else '' }}"
+                                placeholder="https://github.com/username">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="linkedin_url" class="form-label">LinkedIn URL</label>
+                            <input type="url" class="form-control" id="linkedin_url" name="linkedin_url"
+                                value="{{ profile.linkedin_url if profile and profile.linkedin_url else '' }}"
+                                placeholder="https://linkedin.com/in/username">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="portfolio_url" class="form-label">Portfolio URL</label>
+                            <input type="url" class="form-control" id="portfolio_url" name="portfolio_url"
+                                value="{{ profile.portfolio_url if profile and profile.portfolio_url else '' }}"
+                                placeholder="https://yourportfolio.com">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Save Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">API Tokens</h5>
+                    <p class="card-text">Manage your API tokens for the browser extension.</p>
+                    <a href="/tokens" class="btn btn-outline-primary w-100">Manage Tokens</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Browser Extension</h5>
+                    <p class="card-text small">
+                        Install the Autofilly browser extension to automatically fill job application forms with your
+                        profile data.
+                    </p>
+                    <p class="card-text small text-muted">
+                        <strong>Coming soon!</strong> Phase 2 will include the Chrome extension.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
